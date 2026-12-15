@@ -1,0 +1,156 @@
+Vehicle;Make;Category;Model;OriginalUSD;RealisticUSD;BalancedUSD
+Banshee;Bravado;sports;banshee;24000;95000;55000
+Cavalcade XL;Albany;suv;cavalcade3;39000;105000;65000
+Itali RSX;Grotti;super;italirsx;58000;550000;220000
+Baller;Gallivanter;suv;baller2;32000;25000;18000
+Dominator;Vapid;muscle;dominator;27000;32000;22000
+Gauntlet Hellfire;Bravado;muscle;gauntlet4;48000;85000;55000
+Comet S2;Pfister;sports;comet7;44000;135000;80000
+Coquette D10;Invetero;sports;coquette4;41000;75000;50000
+Emerus;Progen;super;emerus;72000;1200000;480000
+Furia;Piccia;super;furia;65000;300000;150000
+Astron;Pfister;suv;astron;34500;65000;42000
+Dominator GT;Vapid;muscle;dominator9;37000;55000;35000
+'07 Buffalo;Bravado;sports;buffalo;53000;12000;8000
+'19 Buffalo;Bravado;sedans;buffalo6;38500;28000;18000
+'20 Impaler;Declasse;sedans;meritlx;33000;19000;12000
+'20 Marshall;Vapid;suv;marshall;56000;120000;72000
+'32 Golfer;Vapid;muscle;golfcarthotrod;27500;18000;13000
+'32 Hustler;Vapid;muscle;hustler;30000;55000;38000
+'50 Hermes;Albany;classic;hermes;48500;45000;31000
+'55 Bobcat 500;Declasse;pickup;declasse500;27500;40000;28000
+'55 Stanier;Vapid;classic;stanier55;37000;35000;24000
+'56 Slamvan;Vapid;muscle;slamvan;32500;45000;31000
+'59 Devanity;Albany;coupes;devanity;39000;95000;57000
+'61 Sungrazer;Sirius;coupes;sungrazer;33000;25000;18000
+'65 Buccaneer;Albany;muscle;buccaneer;35000;30000;21000
+'65 Chino;Dundreary;muscle;chino;36000;25000;18000
+'65 Dominator;Vapid;sedans;dominatorclassic;37000;65000;39000
+'67 Dominator Buggy;Vapid;sedans;dominatorbuggy;45000;35000;24000
+'67 Transgressor;Sirius;sedans;transgressor;32500;25000;18000
+'67 Yosemite;Declasse;muscle;yosemite;36000;45000;31000
+'68 Stallion;Classique;sedans;stallion;35000;35000;24000
+'69 Gauntlet Custom;Bravado;muscle;gauntlet5;43000;100000;60000
+'70 Ganado;Vapid;pickup;ganado;41500;35000;24000
+'70 Reclaimer;Vapid;pickup;reclaimerclassic;31500;25000;18000
+'70 Riata;Vapid;pickup;riataclassic;47000;65000;39000
+'71 Parkland;Declasse;sedans;parkland;23500;12000;8000
+'72 Deviant;Schyster;muscle;deviant;42500;65000;39000
+'72 Picador;Declasse;pickup;picador;39000;35000;24000
+'72 Tulip;Declasse;classic;tulip;39500;40000;28000
+'73 Injection;BF;offroad;bfinjection4;48000;18000;13000
+'74 Vamos;Declasse;classic;vamos;37500;32000;22000
+'74 Youga;Bravado;vans;youga2;20000;18000;13000
+'77 Bandito;BF;offroad;bandito;48000;22000;15000
+'77 Manana;Albany;classic;manana;35500;12000;8000
+'77 Phoenix;Imponte;muscle;phoenix;39500;35000;24000
+'78 Journey;Zirconium;vans;journey;14500;8000;6000
+'78 Tulip M-100;Declasse;classic;tulip2;38500;25000;18000
+'79 Youga XL;Bravado;vans;yougaxl;21500;15000;10000
+'80 Impaler;Declasse;muscle;impaler6;34500;12000;8000
+'81 Walton;Declasse;pickup;walton;35000;18000;13000
+'82 Crawler;Canis;pickup;crawler;47000;25000;18000
+'82 Ruiner;Imponte;muscle;ruiner;37500;18000;13000
+'83 Moocher;Willard;vans;moocher;16000;8000;6000
+'84 Bobcat XL;Declasse;pickup;bobcatxl;44500;15000;10000
+'84 Rebel;Karin;pickup;rebel;49500;22000;15000
+'85 Emperor;Albany;sedans;emperor;24500;5000;4000
+'85 Futo;Karin;sports;futo;48000;30000;21000
+'85 Sentinel;Ãœbermacht;sedans;sentinelclassic2;28000;45000;31000
+'85 Woodland;Schyster;sedans;woodland;24500;5000;4000
+'86 Rancher;Declasse;pickup;rancher;47000;18000;13000
+'88 Comet;Pfister;sedans;cometretro;30000;100000;60000
+'90 Elegy;Annis;sports;elegy;48000;65000;39000
+'90 Lasso;Willard;coupes;lasso;39500;12000;8000
+'92 Grouse;Willard;sedans;grouse;26000;4000;3000
+'92 Patriot;Mammoth;sedans;patriot3;41000;65000;39000
+'93 Arcturus;Dundreary;sedans;arcturus;34000;5000;4000
+'95 Bison;Bravado;pickup;bison4;50000;25000;18000
+'95 Bison 900;Bravado;pickup;bison900;40500;12000;8000
+'95 Cheetah;Grotti;classic;cheetah2;48500;180000;108000
+'95 Hellion;Annis;suv;hellion;53500;25000;18000
+'95 Impaler SZ;Declasse;sedans;impaler5;30500;12000;8000
+'96 Infernus;Pegassi;classic;infernus2;38500;350000;175000
+'97 Penumbra FF;Maibatsu;coupes;penumbraff;41500;18000;13000
+'98 Burrito;Declasse;vans;burrito;22000;6000;4000
+'98 Feroci;Karin;compact;feroci;31000;5000;4000
+'98 Stanier;Vapid;sedans;stanier;30500;5000;4000
+8F Drafter;Obey;coupes;drafter;47500;45000;31000
+Akane;Declasse;compact;akane;26500;18000;13000
+Aleutian;Vapid;suv;aleutian;51000;85000;51000
+Allander;Karin;suv;allander;47000;55000;38000
+Animus;Obey;sedans;animus;36500;35000;24000
+APOC;Ãœbermacht;coupes;zion2;39500;25000;18000
+Asterope GZ;Karin;sedans;asterope2;31500;22000;15000
+Baller ST-D;Gallivanter;suv;baller8;52500;110000;66000
+Bison;Bravado;pickup;bison;44000;35000;24000
+Bison 3800;Bravado;pickup;bison3800;39000;48000;34000
+Blista;Dinka;compact;blista2;26000;18000;13000
+Bogan;Bravado;sedans;bogan;28000;20000;14000
+Boxville;Brute;vans;boxville;21000;35000;24000
+Caracara 4x4;Vapid;pickup;caracara4x4;49500;75000;45000
+Carbonizzare;Grotti;sports;carbonizzare;44000;150000;90000
+Chavos XS;Dinka;sedans;chavosxs;33500;25000;18000
+Contender;Vapid;pickup;contender;50500;55000;38000
+Coquette;Invetero;sports;coquette;46000;45000;31000
+Cypher;Ãœbermacht;coupes;cypher;47000;45000;31000
+Dominator ASP;Vapid;coupes;dominator7;44500;35000;24000
+Dorado '00;Bravado;suv;dorado;55500;8000;6000
+Dubsta;Benefactor;pickup;dubsta;45500;145000;87000
+FR36;Fathom;coupes;fr36;43000;35000;24000
+Granger;Declasse;suv;granger;43000;22000;15000
+Granger 3600LX;Declasse;suv;granger3600lx;46500;85000;51000
+Gresley XT;Bravado;suv;gresleyxt;52000;65000;39000
+Greta;BF;sedans;greta;30000;22000;15000
+Growler;Pfister;sports;growler;46500;85000;51000
+Guardian TX2;Vapid;offroad;guardiantx2;26500;20000;14000
+Intruder;Karin;sedans;intruder;38000;15000;10000
+Jubilee;Buckingham;suv;jubilee;52500;350000;175000
+Jugular;Ocelot;sedans;jugular;32500;75000;45000
+Kamacho;Canis;pickup;kamacho;49500;55000;38000
+Landstalker XL;Dundreary;suv;landstalker2;52000;85000;51000
+Lowline;Vapid;sedans;lowline;34000;18000;13000
+Mesa;Canis;suv;mesa;56500;35000;24000
+Montagne;Vapid;muscle;montagne;45000;45000;31000
+Montagne Pickup;Vapid;pickup;montagnepu;40000;45000;31000
+Montagne XL;Vapid;suv;montagnexl;42000;55000;38000
+Neon;Pfister;sports;neon;55500;110000;66000
+Outlaw;Mer-Can;offroad;outlaw;48500;25000;18000
+Paragon;Ascot;sports;paragon;51000;190000;114000
+Penumbra;Maibatsu;coupes;penumbra;44000;15000;10000
+PMP 700;Schyster;sedans;pmp700;38000;45000;31000
+Primo;Albany;sedans;primo;28500;5000;4000
+Raiden;Coil;compact;raiden;35500;45000;31000
+Rebla GTS;Ãœbermacht;suv;reblagts;52500;85000;51000
+Reclaimer;Vapid;pickup;reclaimer;46000;55000;38000
+Riata;Vapid;pickup;riata;50500;65000;39000
+Rumpo;Vapid;vans;rumpo;21500;30000;21000
+Sandking XL;Vapid;pickup;sandking_4dr;39000;45000;31000
+Sandking XT;Vapid;pickup;sandkingxt;38000;40000;28000
+Schafter S;Benefactor;sedans;schafters;36000;55000;38000
+Schafter V12;Benefactor;sports;schafter3;57000;95000;57000
+Schutzen;Benefactor;sedans;schutzen;27500;22000;15000
+Shifter;Vapid;vans;shifter;22000;35000;24000
+Shuttle;Vapid;vans;shuttle;20500;30000;21000
+Sojourn;Vapid;vans;minivan;26000;25000;18000
+Speedo;Vapid;vans;speedo;23000;35000;24000
+Spritz;Benefactor;vans;spritz;18500;18000;13000
+Stanier G2;Vapid;sedans;stanierg2;32000;25000;18000
+Street Blazer;Nagasaki;offroad;blazer4;47500;12000;8000
+Sugoi;Dinka;coupes;sugoi;42000;35000;24000
+Sultan;Emperor;sports;sultan;54500;30000;21000
+Swamp Blaster;;offroad;swamp;44000;35000;24000
+Tailgater S;Obey;sedans;tailgater2;37000;45000;31000
+Tempesta;Pegassi;super;tempesta;66500;260000;130000
+Thrax;Truffade;super;thrax;67000;3000000;1200000
+Toros;Pegassi;suv;toros;52000;240000;120000
+Transient;Willard;sedans;willard;33000;20000;14000
+V-STR;Albany;sedans;vstr;39500;65000;40000
+Vectre;Emperor;coupes;vectre;45000;65000;40000
+Vigero ZX;Declasse;coupes;vigero3;37000;75000;48000
+Vitello;Pegassi;super;vitello;68500;600000;250000
+Vivanite;Karin;vans;vivanite;22500;42000;25000
+Windsor Drop;Buckingham;coupes;windsor2;47000;350000;175000
+XLS;Benefactor;suv;xls;51500;45000;30000
+Yosemite 1500;Declasse;pickup;yosemite1500;41000;22000;15000
+Zorrusso;Granforma;super;zorrusso;68500;1800000;650000
