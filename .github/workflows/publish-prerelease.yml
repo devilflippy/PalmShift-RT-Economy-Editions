@@ -18,7 +18,7 @@ jobs:
       - name: Validate bundled CSV and PowerShell sources
         shell: pwsh
         run: |
-          Clear-Host
+          try { Clear-Host -ErrorAction Stop } catch { }
           $ErrorActionPreference = 'Stop'
           $cars = @(Import-Csv .\data\vehicle_prices.csv -Delimiter ';' -Encoding UTF8)
           $history = @(Import-Csv .\data\legacy_prices.csv -Delimiter ';' -Encoding UTF8)
@@ -41,7 +41,7 @@ jobs:
       - name: Verify all editions against the official SHA-256-pinned Palmshift 0.1.1
         shell: pwsh
         run: |
-          Clear-Host
+          try { Clear-Host -ErrorAction Stop } catch { }
           $ErrorActionPreference = 'Stop'
           $archive = Join-Path $env:RUNNER_TEMP 'Palmshift-0.1.1-win64.zip'
           Invoke-WebRequest 'https://github.com/Piixell/Palmshift/releases/download/v0.1.1/Palmshift-0.1.1-win64.zip' -OutFile $archive
