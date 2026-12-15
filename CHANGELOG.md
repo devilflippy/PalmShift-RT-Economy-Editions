@@ -1,5 +1,31 @@
 # Changelog / Historique
 
+## v1.2.0-beta.1 — 2026-12-15
+
+### Français
+
+- **Trois éditions** : **Vanilla** (frais d'immatriculation GTA VI), **Vanilla+** (tarifs à l'identique de l'ancienne v1.1 Realistic), **Realistic** (prix de notre première version Realistic compressés pour s'adapter à l'économie du jeu).
+- **Revente : 80 % pour les trois éditions**, plafonnée selon le prix réellement payé et le prix catalogue actuel.
+- Ajout des trois tarifs individuels pour chacun des **155 véhicules** dans `data/vehicle_prices.csv`.
+- Calcul de la nouvelle Realistic par `Vanilla+ + 0,5 × √(ancienne Realistic × Vanilla+)`, avec arrondi au palier supérieur.
+- Conservation de tous les anciens prix d'achat enregistrés pour l'intégrité du garage, corrections DualSense, sauvegardes et désinstallateur.
+- Installateurs renommés : `1_Vanilla.ps1`, `2_VanillaPlus.ps1`, `3_Realistic.ps1`. Les anciens noms ambigus ont été supprimés.
+- Tests Windows sur les trois économies, leur changement et la restauration du script officiel, avec vérification des prix historiques.
+- **Bêta :** les achats, les livraisons, la revente et la migration du garage n'ont pas encore été testés complètement en jeu.
+
+### English
+
+- **Three editions:** **Vanilla** (GTA VI registration fees), **Vanilla+** (prices identical to the former v1.1 Realistic), and **Realistic** (original expensive Realistic valuations compressed to fit GTA VI's game economy).
+- **Resale: 80% in all three**, capped by the lower of paid purchase cost and current catalog price.
+- Added all three individual prices for the **155 vehicle models** in `data/vehicle_prices.csv`.
+- New Realistic derived as `Vanilla+ + 0.5 × √(old Realistic × Vanilla+)`, rounded upwards.
+- Preserves legacy purchase-price compatibility, DualSense fix, backup/uninstaller and bilingual documentation.
+- Three new launchers: `1_Vanilla.ps1`, `2_VanillaPlus.ps1`, `3_Realistic.ps1`. Ambiguous older launchers removed.
+- Windows tests cover all three editions, price math and returning to the upstream source after rollback.
+- **Beta:** purchases, delivery, resale and saved-garage migration still require live gameplay tests.
+
+---
+
 ## v1.1.0-beta.1 — 2026-12-15
 
 ### English
