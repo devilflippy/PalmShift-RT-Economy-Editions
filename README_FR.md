@@ -46,11 +46,31 @@ Pour vérifier la compatibilité **sans modifier de fichier**, ajoute `-CheckOnl
 
 Ne change jamais d'édition pendant une transaction bancaire. Ferme le jeu, installe l'édition voulue, puis vérifie la navigation du téléphone, l'achat, la livraison et la revente.
 
-## Restauration
+## Désinstaller nos éditions (conserver Palmshift original)
 
-Chaque installation réussie sauvegarde le script remplacé sous le nom `palmshift_rt.luau.economy_YYYYMMDD_HHMMSS_mmm.bak` dans le même dossier. Pour revenir en arrière, ferme le jeu et recopie la sauvegarde souhaitée à la place de `palmshift_rt.luau`.
+Un script de désinstallation dédié est maintenant disponible : [`Uninstall-Economy.ps1`](Uninstall-Economy.ps1). Il supprime uniquement **nos modifications Economy Editions** en restaurant la **plus ancienne sauvegarde valide datant d'avant l'installation de nos éditions**. Il **ne désinstalle pas Palmshift original**, ne supprime pas les images et ne modifie ni les sauvegardes du jeu ni les données du garage.
 
-**Attention :** revenir au script original *non corrigé* peut rendre illisibles les garages contenant des achats faits avec les nouveaux prix. Conserve une copie de ta partie et de `scripts/.data` afin de pouvoir les restaurer ensemble si nécessaire.
+**Ferme le jeu et le launcher**, puis sauvegarde ta partie et `scripts/.data`. Si tu as acheté des véhicules aux nouveaux tarifs, le script original de Palmshift peut ne plus reconnaître ces achats après la restauration.
+
+Depuis le dossier GitHub décompressé, commence par une **vérification sans modification** :
+
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Uninstall-Economy.ps1 -CheckOnly
+```
+
+Si une sauvegarde valide est trouvée, lance la restauration :
+
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Uninstall-Economy.ps1
+```
+
+La recherche est automatique pour les installations connues ; l'argument `-InstallDir "D:\Mon dossier\Larp\bin"` permet de choisir le dossier manuellement. Le script demande confirmation, conserve les sauvegardes précédentes et sauvegarde **le script actif ainsi que `scripts/.data/palmshift_rt.json`** (si présent) avant restauration. **Sans sauvegarde d'origine vérifiée, il ne modifie aucun fichier.** L'option `-Yes` est réservée à l'automatisation et aux tests.
+
+En dépannage manuel, restaure la **première sauvegarde effectuée avant notre mod**, dans la série `palmshift_rt.luau.economy_YYYYMMDD_HHMMSS_mmm.bak`, et non simplement la dernière version, après sauvegarde du script courant et de tes données.
+
+Pour **supprimer complètement Palmshift officiel**, utilise la procédure de désinstallation du projet original : notre script ne supprime volontairement pas le mod principal.
 
 ## Exemples de prix
 
