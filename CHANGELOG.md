@@ -6,6 +6,10 @@ Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingv
 
 ### English
 
+- Added a bilingual, automatic `Uninstall-Economy.ps1` which restores the earliest verified pre-Economy script backup without deleting Palmshift or garage data. Read-only dry-run and manual folder selection available.
+- Added safe active-script and optional garage-JSON backup before rollback.
+- Expanded Windows CI to test installing all three editions consecutively and byte-perfect restoration of the upstream script.
+- Realistic catalog pricing and DualSense navigation validated in one real player installation; financial transactions remain untested.
 - Three switchable economy editions: Original (100% resale), Realistic (75%), Balanced (85%).
 - Separate, editable price records for 155 vehicles; individually estimated, not certified real-world values.
 - DualSense / controller input fix validated in one player installation.
@@ -18,6 +22,10 @@ Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingv
 
 ### Français
 
+- Ajout de `Uninstall-Economy.ps1`, un désinstalleur bilingue restaurant la première sauvegarde valide avant nos modifications, sans supprimer Palmshift ni les données du garage.
+- Sauvegarde du script courant et, si présent, du JSON du garage avant restauration ; vérification en lecture seule et sélection manuelle du dossier.
+- Tests automatiques Windows étendus pour les trois éditions successives et le retour octet pour octet au script original.
+- Affichage Realistic et navigation DualSense confirmés sur une installation réelle ; transactions encore non testées.
 - Trois économies interchangeables : Original (revente 100 %), Realistic (75 %) et Balanced (85 %).
 - Tableau éditable des prix de 155 véhicules, avec des estimations non certifiées.
 - Correctif de la manette DualSense validé sur une installation utilisateur.
