@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  two-edition-tests:
+  three-edition-tests:
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -17,7 +17,7 @@ jobs:
         shell: pwsh
         run: |
           $all = @(Get-ChildItem -Path . -Recurse -Filter '*.ps1' -File)
-          if ($all.Count -ne 4) { throw 'Expected installer, uninstaller and two edition entry points' }
+          if ($all.Count -ne 5) { throw 'Expected installer, uninstaller and three edition entry points' }
           foreach ($script in $all) {
             $tokens = $null
             $errors = $null
@@ -27,7 +27,7 @@ jobs:
               throw "PowerShell parsing failed: $($script.FullName)"
             }
           }
-      - name: Validate two price tables, sources and historical compatibility
+      - name: Validate three price tiers, pricing formula, source links and historic values
         shell: pwsh
         run: |
           $cars = @(Import-Csv .\data\vehicle_prices.csv -Delimiter ';' -Encoding UTF8)
@@ -35,6 +35,8 @@ jobs:
           if ($cars.Count -ne 155 -or $legacy.Count -ne 155) { throw 'Expected 155 cars in each price table' }
           if (@($cars.Model | Select-Object -Unique).Count -ne 155) { throw 'Duplicate vehicle model ID' }
           if (@($legacy.Model | Select-Object -Unique).Count -ne 155) { throw 'Duplicate historical model ID' }
+          $lookup = @{}
+          foreach ($older in $legacy) { $lookup[$older.Model] = $older }
           foreach ($car in $cars) {
             if ($car.Model -cnotmatch '^[a-z0-9_]+$') { throw "Invalid vehicle ID: $($car.Model)" }
             if ($car.SourceStatus -notin @('community_recorded','reported','exception_not_registerable','estimate_proxy')) {
@@ -42,15 +44,24 @@ jobs:
             }
             if (-not $car.SourceURL) { throw "Missing price source for $($car.Model)" }
             $vanilla = 0
+            $plus = 0
             $real = 0
-            if (-not [int]::TryParse($car.VanillaUSD, [ref]$vanilla) -or $vanilla -le 0) { throw "Invalid vanilla price: $($car.Model)" }
-            if (-not [int]::TryParse($car.RealisticUSD, [ref]$real) -or $real -le $vanilla) { throw "Invalid premium: $($car.Model)" }
-            $older = @($legacy | Where-Object Model -EQ $car.Model)
-            if ($older.Count -ne 1) { throw "Historical data mismatch: $($car.Model)" }
+            $oldReal = 0
+            if (-not [int]::TryParse($car.VanillaUSD, [ref]$vanilla) -or $vanilla -le 0) { throw "Invalid Vanilla price: $($car.Model)" }
+            if (-not [int]::TryParse($car.VanillaPlusUSD, [ref]$plus) -or $plus -le $vanilla) { throw "Invalid VanillaPlus price: $($car.Model)" }
+            if (-not [int]::TryParse($car.RealisticUSD, [ref]$real) -or $real -le $plus) { throw "Invalid Realistic price: $($car.Model)" }
+            if (-not $lookup.ContainsKey($car.Model)) { throw "Historical data mismatch: $($car.Model)" }
+            $older = $lookup[$car.Model]
             foreach ($col in @('OriginalUSD','RealisticUSD','BalancedUSD')) {
               $n = 0
-              if (-not [int]::TryParse($older[0].$col, [ref]$n) -or $n -le 0) { throw "Bad historical ${col}: $($car.Model)" }
+              if (-not [int]::TryParse($older.$col, [ref]$n) -or $n -le 0) { throw "Bad historical field $col for $($car.Model)" }
             }
+            if (-not [int]::TryParse($older.RealisticUSD, [ref]$oldReal) -or $oldReal -le 0) { throw "Bad old Realistic: $($car.Model)" }
+            # Adapt the old high Realistic values to game economy via a bounded geometric adjustment.
+            $raw = $plus + 0.5 * [Math]::Sqrt([double]$oldReal * [double]$plus)
+            $step = if ($raw -lt 10000) {250} elseif ($raw -lt 50000) {500} elseif ($raw -lt 150000) {1000} elseif ($raw -lt 400000) {5000} else {10000}
+            $expect = [int]([Math]::Ceiling($raw / $step) * $step)
+            if ($expect -ne $real) { throw "Realistic formula mismatch for $($car.Model): $real vs $expect" }
           }
       - name: Download SHA-pinned official Palmshift 0.1.1 fixture
         shell: pwsh
@@ -61,25 +72,25 @@ jobs:
           $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $expected) { throw "Unexpected upstream SHA-256: $actual" }
           Expand-Archive -LiteralPath $file -DestinationPath (Join-Path $env:RUNNER_TEMP 'palmshift-fixture')
-      - name: Read-only patch validation for both editions
+      - name: Read-only patch validation of all three editions in PowerShell 5.1
         shell: powershell
         run: |
           $bin = Join-Path $env:RUNNER_TEMP 'palmshift-fixture\bin'
           $target = Join-Path $bin 'scripts\palmshift_rt.luau'
           $expected = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
-          foreach ($edition in @('Realistic', 'Vanilla')) {
+          foreach ($edition in @('Vanilla', 'VanillaPlus', 'Realistic')) {
             & .\Install-PalmShift.ps1 -Edition $edition -InstallDir $bin -CheckOnly
             if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $expected) {
               throw "Read-only patch changed the source: $edition"
             }
           }
-      - name: Install, switch and uninstall on isolated fixture
+      - name: Install all three editions, switch and uninstall on isolated fixture
         shell: pwsh
         run: |
           $bin = Join-Path $env:RUNNER_TEMP 'palmshift-fixture\bin'
           $target = Join-Path $bin 'scripts\palmshift_rt.luau'
           $original = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
-          foreach ($entry in @(@('Realistic',2), @('Vanilla',1), @('Realistic',2))) {
+          foreach ($entry in @(@('Vanilla',1), @('VanillaPlus',2), @('Realistic',3), @('VanillaPlus',2))) {
             & .\Install-PalmShift.ps1 -Edition $entry[0] -InstallDir $bin -Yes
             $text = [IO.File]::ReadAllText($target)
             if (-not $text.Contains('-- PALMSHIFT ECONOMY BEGIN')) {
@@ -93,6 +104,9 @@ jobs:
             }
             if (-not $text.Contains('local inputWas = {}')) {
               throw 'DualSense correction missing'
+            }
+            if (-not $text.Contains('["banshee"] = {24500, 40000, 71000, 24000, 95000, 55000}')) {
+              throw 'New three-price table or legacy prices are missing'
             }
           }
           $patched = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
@@ -128,8 +142,10 @@ jobs:
           & (Join-Path $oldDir 'Install-PalmShift.ps1') -Edition Realistic -InstallDir $bin -Yes
           $old = [IO.File]::ReadAllText($target)
           if (-not $old.Contains('local resalePercent = 75')) { throw 'Old Realistic fixture not installed' }
-          & .\Install-PalmShift.ps1 -Edition Vanilla -InstallDir $bin -CheckOnly
-          & .\Install-PalmShift.ps1 -Edition Vanilla -InstallDir $bin -Yes
+          foreach ($edition in @('VanillaPlus', 'Realistic', 'Vanilla')) {
+            & .\Install-PalmShift.ps1 -Edition $edition -InstallDir $bin -CheckOnly
+            & .\Install-PalmShift.ps1 -Edition $edition -InstallDir $bin -Yes
+          }
           $new = [IO.File]::ReadAllText($target)
           if (-not $new.Contains('local resalePercent = 80') -or -not $new.Contains('local economyEdition = 1')) {
             throw 'Legacy-to-Vanilla migration failed'
