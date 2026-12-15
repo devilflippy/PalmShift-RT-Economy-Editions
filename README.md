@@ -44,9 +44,31 @@ For a **read-only compatibility check** (does not modify files), append `-CheckO
 
 **Do not switch editions during an active or pending payment.** Close the game before switching. Test the phone UI, buying, delivery and resale after installing. The current retail price will change, but a vehicle's recorded purchase price is retained in the garage data.
 
-## Uninstall / rollback
+## Uninstall the Economy Editions (keep Palmshift)
 
-Each successful installation saves the prior script next to it as `palmshift_rt.luau.economy_YYYYMMDD_HHMMSS_mmm.bak`. With the game and launcher closed, manually copy the desired backup over `palmshift_rt.luau`. Keep your separate save/.data backups: restoring an **unmodified upstream script** can make garages containing newer edition prices unreadable until the matching data are restored.
+There is now a **separate, open-source rollback script**: [`Uninstall-Economy.ps1`](Uninstall-Economy.ps1). It removes **our Economy Editions changes only** by restoring the **earliest verified pre-Economy backup** of `palmshift_rt.luau`. It **does not uninstall upstream Palmshift**, remove its image sheets, alter your game saves or delete your garage data.
+
+**Close the game and launcher** first; keep a copy of your story save and `scripts/.data`. If you purchased vehicles at modified prices, the original Palmshift may not recognize those purchases after the rollback.
+
+From the extracted repository folder, first run a **read-only compatibility check**:
+
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Uninstall-Economy.ps1 -CheckOnly
+```
+
+If the script confirms a valid backup, restore it:
+
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Uninstall-Economy.ps1
+```
+
+The installer/uninstaller will look for known locations and also accepts `-InstallDir "D:\Your Folder\Larp\bin"`. The uninstaller prompts for confirmation, preserves **all earlier backups**, and backs up the active patched script and `scripts/.data/palmshift_rt.json` (when present) before restoring. If it finds no verified original backup, it **refuses to modify files**. A `-Yes` switch exists for unattended testing; do not use it unless you are certain of the target.
+
+Manual fallback: locate `palmshift_rt.luau.economy_YYYYMMDD_HHMMSS_mmm.bak` files next to your script and restore **the first one created before any Economy edition was installed** (not simply the latest backup), after separately backing up the current script and garage data.
+
+For **complete removal of the upstream Palmshift app**, follow its original installation and removal instructions; this tool intentionally does not delete Palmshift itself.
 
 ## Comparison
 
