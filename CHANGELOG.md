@@ -1,5 +1,31 @@
 # Changelog / Historique
 
+## v1.1.0-beta.1 — 2026-12-15
+
+### English
+
+- **Exactly two choices:** **Realistic** (slightly higher than the GTA VI registration cost) and **Vanilla** (same reported registration cost), with **80% resale on BOTH**.
+- Replaced all 155 price rows with per-model GTA VI registration references and a moderate Realistic markup.
+- Added source URL and status on every vehicle, using the Leonida Bay CC BY 4.0 dataset with attribution plus six additional community-reported sources.
+- Clearly marked **three Vanilla exceptions**: Golfer '32 and Patriot '92 are not registerable in the base game, and Bison '95 has a provisional proxy fee.
+- Archived prior Original/Realistic/Balanced prices in data/legacy_prices.csv **only to preserve existing garage purchase records**. Old editions are removed from installation choices.
+- Kept the controller fix, safe backups and Economy Editions rollback. Windows CI validates both new editions and rollback on a clean upstream Palmshift 0.1.1 fixture.
+- **Beta:** new pricing/transactions have not yet been validated through full gameplay.
+
+### Français
+
+- **Deux éditions uniquement : Realistic** (légèrement plus chère que l'immatriculation dans GTA VI) et **Vanilla** (tarif d'immatriculation communautaire), avec **80 % de revente dans les DEUX**.
+- Recalcul des 155 prix avec traçabilité des relevés et ajustement raisonnable pour Realistic.
+- Chaque ligne indique sa source et son statut : dataset Leonida Bay sous CC BY 4.0 avec attribution, plus six sources complémentaires.
+- **Trois exceptions signalées :** Golfer '32 et Patriot '92 non immatriculables, Bison '95 au prix provisoire.
+- Anciens tarifs Original/Realistic/Balanced conservés uniquement dans data/legacy_prices.csv pour éviter de perdre les véhicules achetés auparavant ; ces éditions ne sont plus installables.
+- Correctif DualSense et restauration conservés. Les tests Windows utilisent une copie de Palmshift 0.1.1 officiel.
+- **Bêta :** nouvelles transactions et nouveaux tarifs encore à valider en jeu.
+
+---
+
+# Changelog / Historique
+
 ## v1.0.0-beta.1 — 2026-12-15
 
 Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingvertigo/vise-trailer)
