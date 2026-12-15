@@ -85,8 +85,9 @@ For **complete removal of the upstream Palmshift app**, follow its original inst
 
 ## Testing / limitations
 
-- The DualSense input change was confirmed functional by one user.
-- The economy switching logic and public installer are **beta** and have **not yet been verified in live Windows gameplay**. Do not treat banking or save migration as production-tested.
+- **Live test:** one player installed the **Realistic** edition on Windows, confirmed the 155-car catalog, six representative updated prices and working DualSense navigation.
+- **Automated Windows test:** CI checks installing all three editions consecutively on an isolated Palmshift 0.1.1 fixture, switching editions, read-only rollback, full rollback with byte-identical restoration and repeat-safe uninstall.
+- **Still beta:** live purchases, banking, delivery, resale and garage migration between editions have **not** been validated in gameplay. Do not treat any money or save handling as production-tested.
 - Installation requires an already-installed compatible Palmshift 0.1.1 and refuses unexpected scripts/layouts when safety checks fail.
 - Please report the edition, launcher/VISE version, installed upstream Palmshift version and the exact message when submitting an issue. **Never share personal save files or account identifiers.**
 
