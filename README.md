@@ -1,114 +1,127 @@
-# PalmShift RT — Realistic & Vanilla Economy Editions (unofficial)
+# PalmShift RT — Three Economy Editions (unofficial)
 
-**Status: v1.1.0-beta.1 — source available, gameplay economy testing pending.** This project is a transparent, open-source **patch for [Palmshift 0.1.1](https://github.com/Piixell/Palmshift/releases/tag/v0.1.1)**. It requires the official Palmshift app, its resources, and a compatible GTA VI/VISE setup.
+**Status: v1.2.0-beta.1 — community testing.** An open-source patch for **[Palmshift 0.1.1](https://github.com/Piixell/Palmshift/releases/tag/v0.1.1)**. You need the official Palmshift app, its original resources, and a compatible VISE/GTA VI setup.
 
-[🇫🇷 Français](README_FR.md) · [155-vehicle price table](data/vehicle_prices.csv) · [Source installer](Install-PalmShift.ps1) · [Original Palmshift](https://github.com/Piixell/Palmshift)
+[🇫🇷 Lire en français](README_FR.md) · [155-vehicle price table](data/vehicle_prices.csv) · [Source installer](Install-PalmShift.ps1) · [Original Palmshift](https://github.com/Piixell/Palmshift)
 
-## Only TWO editions — both with 80% resale
+## Three editions — 80% resale in all three
 
-| Edition | Purchase price | Resale |
-|---|---|---|
-| **Realistic** | GTA VI's reported stolen-car registration fee **plus a moderate premium** for a legitimate purchase and delivery | **80%** |
-| **Vanilla** | The **reported GTA VI registration fee**, with clearly marked exceptions where no fee exists or is reliably known | **80%** |
+| Edition | Pricing approach | Resale |
+|---|---|---:|
+| **1. Vanilla** | Community-reported GTA VI stolen-car **registration fees**. | **80%** |
+| **2. Vanilla+** | Exactly the same price table as the former **two-tier Realistic** edition (registration plus ~55–75% convenience markup). | **80%** |
+| **3. Realistic** | Inspired by the **earliest, more expensive Realistic** edition, but **rescaled to GTA VI's game economy**. Higher than Vanilla+, without the prior multi-million-dollar outliers. | **80%** |
 
-**Important:** Vanilla here means **base game's registration fee**, **not** the previous Palmshift author's original catalogue price. GTA VI does not generally sell these cars through Palmshift. Neither edition reproduces GTA VI's actual stolen-vehicle sale value: **80% resale is a deliberate rule of this addon, chosen by the project owner.**
+**Name change:** The v1.1 `Realistic` edition is now **`VanillaPlus`** with its original v1.1 prices **unchanged**. The first beta's very high `Realistic` prices (e.g. $95,000 Banshee; $3,000,000 Thrax) inform the **new** `Realistic` tier, but are **not copied over**. Only one edition is installed at a time; there is no phone settings menu.
 
-### Comparison (in-game dollars)
+### In-game dollar comparison
 
-| Vehicle | Vanilla fee | Realistic premium |
-|---|---:|---:|
-| '92 Grouse | $1,400 | $2,500 |
-| Montagne XL | $3,400 | $5,500 |
-| Dominator | $9,900 | $16,000 |
-| Baller | $10,000 | $16,000 |
-| Banshee | $24,500 | $40,000 |
-| Cavalcade XL | $28,250 | $45,000 |
-| Gauntlet Hellfire | $28,400 | $45,000 |
-| Comet S2 | $31,250 | $50,000 |
-| Itali RSX | $40,650 | $70,000 |
-| Emerus | $59,900 | $105,000 |
-| Furia | $66,250 | $115,000 |
-| Zorrusso | $87,400 | $150,000 |
-| Thrax | $100,000 | $175,000 |
+| Vehicle | Vanilla | Vanilla+ | Realistic |
+|---|---:|---:|---:|
+| '92 Grouse | $1,400 | $2,500 | **$4,250** |
+| Montagne XL | $3,400 | $5,500 | **$14,500** |
+| Dominator | $9,900 | $16,000 | **$27,500** |
+| Baller | $10,000 | $16,000 | **$26,000** |
+| Banshee | $24,500 | $40,000 | **$71,000** |
+| Cavalcade XL | $28,250 | $45,000 | **$80,000** |
+| Gauntlet Hellfire | $28,400 | $45,000 | **$76,000** |
+| Comet S2 | $31,250 | $50,000 | **$92,000** |
+| Itali RSX | $40,650 | $70,000 | **$170,000** |
+| Emerus | $59,900 | $105,000 | **$285,000** |
+| Furia | $66,250 | $115,000 | **$210,000** |
+| Zorrusso | $87,400 | $150,000 | **$410,000** |
+| Thrax | $100,000 | $175,000 | **$540,000** |
 
-Realistic premium pricing: a documented fee with a category-dependent **~55–75% markup**, rounded to convenient amounts, with the shown comparison vehicles individually tuned. The difference covers buying and convenient delivery rather than stealing and registering a car. Prices can be inspected and proposed for correction via [data/vehicle_prices.csv](data/vehicle_prices.csv).
+Every vehicle is individually represented in the [155-row pricing table](data/vehicle_prices.csv).
 
-## Price provenance and known exceptions
+### New Realistic: how older valuations were adapted
 
-The GTA VI fees are **community-reported**, not an official Rockstar price file. The main open dataset is **[Leonida Bay, GTA VI vehicles reference table, checked 8 December 2026](https://leonidabay.com/en/open-data)**, provided under **CC BY 4.0**, attributed here as required (data download: [vehiculos.csv](https://leonidabay.com/datos/vehiculos.csv)). Additional model checks use GTABase, Dexerto, Viced.gg and game scan guides, linked per vehicle.
+Rather than using the previous extremely high prices directly, the new Realistic tier compresses those prices relative to Vanilla+ using:
 
-Every one of the **155 rows** includes a **SourceStatus, SourceURL and Note** so anyone can audit or challenge individual fees. The classifications are: **146 community-recorded**, **6 additional reported**, **2 exceptions**, **1 provisional proxy**. **Do not present all 155 prices as independently verified vanilla fees.**
+`Realistic = Vanilla+ + 0.5 × √(original Realistic × Vanilla+)`, **rounded up**.
 
-**Known exceptions:** The **'32 Golfer** and **'92 Patriot** are reported **not registerable** in the base game, despite nominal community values used here to keep the 155-car Palmshift catalogue usable. The **'95 Bison** (model `bison4`) has no reliably documented registration fee in the selected sources; its Vanilla column uses a **provisional comparison with the Bison 1800**. These **three values are not verified vanilla registration prices**. Help us correct them using a reproducible in-game scan and precise model ID.
+Rounding increments are $250 below $10k, $500 below $50k, $1k below $150k, $5k below $400k, and $10k at or above $400k. GitHub Actions verifies all 155 calculations.
 
-## Features and compatibility
+This yields a **$540,000 Thrax** instead of the earlier **$3,000,000** while keeping it notably more expensive than the Vanilla+ Thrax. **These are gameplay balancing choices, not verified real-world dealership prices.**
 
-- Two separate, openly auditable PowerShell entry points. **No phone settings menu** and only one edition installed at a time.
-- DualSense/controller fix for Palmshift RT, previously tested on one player's setup.
-- Installation discovery from common VODKA and VODKA RDNA configuration locations, or **manual directory**.
-- **80% resale on both editions**, calculated from the **lower of recorded purchase price and current catalogue price**. Switching editions cannot inflate existing recorded purchases.
-- Garage ownership accepts historical purchase prices from the previously published **Original / Realistic / Balanced** package. Those three old purchase-price columns remain in [data/legacy_prices.csv](data/legacy_prices.csv) for **save compatibility only**; they are not installable editions.
-- Timestamped backup of the script before each change, reversible uninstaller, no edits to `scripts/.data` during installation, no network requests from the installer, no telemetry or obfuscation.
+### Source of the Vanilla fees
 
-**Requirements:** Windows PowerShell **5.1 or 7**, existing **official Palmshift 0.1.1** installation and files, and the compatible game/launcher environment required upstream. Other versions/forks are unsupported until tested.
+The fees are taken primarily from **[Leonida Bay's GTA VI reference table](https://leonidabay.com/en/open-data)** (checked December 8, 2026, released under **CC BY 4.0**; original [CSV](https://leonidabay.com/datos/vehiculos.csv)). Additional community sources such as GTABase, Dexerto, and Viced.gg are linked per vehicle in the data table.
 
-## Installation / switching
+Each row includes **SourceStatus, SourceURL and Note**: **146 community-recorded** fee estimates, **6 additionally reported**, **2 not-registerable exceptions**, and **1 provisional proxy**. The **'32 Golfer** and **'92 Patriot** reportedly **cannot be registered in base-game GTA VI** and retain nominal values to keep the catalog complete. The **'95 Bison** (`bison4`) uses a provisional comparable-vehicle estimate. **These three Vanilla entries are not verified registration fees.**
 
-**Back up your story save and Palmshift's `scripts/.data` first.** Purchases affect in-game money. Close the game and launcher before changing editions.
+**Vanilla is not an official sale price.** In GTA VI these fees generally apply to registering a *stolen* vehicle. Palmshift instead offers a catalog purchase with delivery. **80% resale is an addon rule, not Rockstar's stolen-car resale rate.**
 
-Download via **Code → Download ZIP** and extract the *entire* folder. Open PowerShell in the extracted repository root and run exactly one:
+## Features
+
+- DualSense/controller input fix for Palmshift RT, tested on one player's setup.
+- VODKA / VODKA RDNA installation detection or manual directory selection.
+- **80% resale in all three profiles**, capped on the **lower of recorded paid price and current catalog price** to stop edition-switching resale exploits.
+- Historical ownership prices from our prior Original/Realistic/Balanced editions are retained in [data/legacy_prices.csv](data/legacy_prices.csv) **for save compatibility only**, not as selectable profiles.
+- Timestamped backup of every script replaced; rollback uninstaller; no garage-data edits during installation.
+- Auditable source PowerShell scripts with no hidden executable download, telemetry or obfuscation.
+
+**Requirements:** Windows PowerShell **5.1 or 7**, installed official **Palmshift 0.1.1** with all official assets and dependencies, compatible game and launcher. Other versions/forks are unsupported until tested.
+
+## Installation
+
+**Back up your story save and Palmshift's `scripts/.data` first.** Purchases change in-game money. Close the game and launcher before changing editions, and preferably test on a separate save.
+
+Use **Code → Download ZIP**, extract the **whole folder**, and open PowerShell **in the extracted repository root**. Run exactly one:
+
+**Vanilla**
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\1_Vanilla.ps1"
+```
+
+**Vanilla+**
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\2_VanillaPlus.ps1"
+```
+
+**Realistic**
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\3_Realistic.ps1"
+```
+
+The installer proposes detected installations or lets you enter the game folder, `bin`, or `scripts`. For an explicit directory and **read-only compatibility check**:
 
 ```powershell
 Clear-Host
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\1_Realistic.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\3_Realistic.ps1" -InstallDir "D:\Games\Vodka RDNA" -CheckOnly
 ```
 
-or
+Remove `-CheckOnly` to install after verification. The `ExecutionPolicy Bypass` option applies only to the launched PowerShell process; read the script first. **Switching editions:** close the game, launch the other edition's script and verify prices. **Do not switch during a pending payment.**
 
-```powershell
-Clear-Host
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\2_Vanilla.ps1"
-```
+## Uninstall only OUR changes
 
-The installer shows detected installations or requests a manual location. Specify one directly:
+[`Uninstall-Economy.ps1`](Uninstall-Economy.ps1) restores the **earliest verified pre-Economy original script backup** and keeps upstream Palmshift, images, other mods and game saves. It backs up the active script and (if present) Palmshift's garage JSON.
 
-```powershell
-Clear-Host
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\1_Realistic.ps1" -InstallDir "D:\Your Folder\Larp\bin" -CheckOnly
-```
-
-The optional **`-CheckOnly` performs a read-only compatibility test**. Remove that option to install after checking the result. The `ExecutionPolicy Bypass` flag affects only this process; read the script first. The same installer is called internally from both entry points.
-
-To switch edition, **close the game and launcher**, run the other entry point, then verify price display and garage ownership before making a purchase. **Never change editions during an active or pending payment.**
-
-## Uninstall only OUR modifications
-
-The [`Uninstall-Economy.ps1`](Uninstall-Economy.ps1) script restores the earliest verified pre-Economy `palmshift_rt.luau` backup and preserves the original Palmshift mod, other mods and game data. It first saves the active script and (if present) Palmshift's garage JSON.
-
-Read-only check:
-
+**Dry run:**
 ```powershell
 Clear-Host
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Uninstall-Economy.ps1" -CheckOnly
 ```
 
-Restore after closing the game/launcher and independently backing up your save:
-
+**Restore after closing the game and backing up your save:**
 ```powershell
 Clear-Host
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Uninstall-Economy.ps1"
 ```
 
-**Warning:** vehicles bought at new economy prices may not be recognized by the unmodified upstream Palmshift script. Keep the saved game and `scripts/.data` backup and review the displayed pre-mod backup before confirming. Full removal of *original Palmshift* is not included.
+**Warning:** the unmodified upstream Palmshift script may not recognize garage purchases made at custom prices. Keep your story save and `scripts/.data` backup. The uninstaller **does not remove original Palmshift**.
 
-## Beta status, contributions, credits
+## Beta tests, credits and license
 
-The previous three-edition beta was tested by one player for **Realistic price display and DualSense navigation**. The **new two-edition pricing, purchases, deliveries, resale, saved-vehicle migration and rollback under live gameplay remain to be tested**. Automated Windows tests use an isolated official Palmshift 0.1.1 fixture; they are **not a substitute for in-game tests**. Open an Issue for mismatched fees and include a source/WAiNK screenshot and vehicle model (no personal save files).
+**In-game confirmed so far:** a prior Realistic edition installed, its catalog appeared, and DualSense navigation worked. **Automated testing:** Windows checks 155 prices, installation, edition switching, PowerShell compatibility, old beta upgrades and byte-perfect rollback against a clean Palmshift 0.1.1 fixture. **Still untested in complete live gameplay:** new tier pricing, payments, delivery, resale, and save migration.
+
+Report vehicle/model and exact details via GitHub Issues; **never post personal save data**.
 
 **Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingvertigo/vise-trailer)**
 
-Original Palmshift: **Marco Morra** ([upstream](https://github.com/Piixell/Palmshift)). Modified code: community Economy Editions. License: **GPL-3.0-or-later**, with original [NOTICE](NOTICE), [NOTICE.md](NOTICE.md), [LICENSE](LICENSE) and [LICENSE-MIT](LICENSE-MIT) retained. No upstream images, textures, executable files or game assets redistributed.
+Original Palmshift by **Marco Morra** ([official repository](https://github.com/Piixell/Palmshift)). Modified code: community Economy Editions. **GPL-3.0-or-later**, with original [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), [NOTICE](NOTICE) and [NOTICE.md](NOTICE.md) retained. No upstream images, textures, game assets or executables redistributed.
 
-GTA VI price dataset reference: **Leonida Bay (2026), GTA VI vehicles: reference table**, CC BY 4.0, data checked 8 December 2026, linked above.
-
-Not affiliated with Rockstar Games, Take-Two Interactive, the upstream author or VISE.
+Data attribution: **Leonida Bay (2026), GTA VI vehicles: reference table**, **CC BY 4.0**, verified December 8, 2026, linked above. Not affiliated with Rockstar Games, Take-Two Interactive, VISE or the original authors.
