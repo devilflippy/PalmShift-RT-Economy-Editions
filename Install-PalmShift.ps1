@@ -4,7 +4,7 @@ param(
     [string]$InstallDir,
     [switch]$CheckOnly
 )
-Clear-Host
+try { Clear-Host -ErrorAction Stop } catch { }
 $ErrorActionPreference = 'Stop'
 # Unofficial PalmShift RT 0.1.1 economy patch, GPL-3.0-or-later with NOTICE.
 # Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingvertigo/vise-trailer)
