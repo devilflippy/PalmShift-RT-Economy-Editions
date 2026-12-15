@@ -1,100 +1,114 @@
-# PalmShift RT — Economy Editions (unofficial)
+# PalmShift RT — Realistic & Vanilla Economy Editions (unofficial)
 
-**Status: v1.0.0-beta.1 — community testing.** This project is an open-source **patch for [Palmshift 0.1.1](https://github.com/Piixell/Palmshift/releases/tag/v0.1.1)**. It is not a standalone copy of the game or of Palmshift; the official Palmshift files and dependencies must already be installed.
+**Status: v1.1.0-beta.1 — source available, gameplay economy testing pending.** This project is a transparent, open-source **patch for [Palmshift 0.1.1](https://github.com/Piixell/Palmshift/releases/tag/v0.1.1)**. It requires the official Palmshift app, its resources, and a compatible GTA VI/VISE setup.
 
-[🇫🇷 Lire en français](README_FR.md) · [Vehicle price table](data/vehicle_prices.csv) · [Source installer](Install-PalmShift.ps1) · [Upstream project](https://github.com/Piixell/Palmshift)
+[🇫🇷 Français](README_FR.md) · [155-vehicle price table](data/vehicle_prices.csv) · [Source installer](Install-PalmShift.ps1) · [Original Palmshift](https://github.com/Piixell/Palmshift)
 
-## Features
+## Only TWO editions — both with 80% resale
 
-- **Original Fixed:** Palmshift's original catalogue prices, **100%** resale. Includes the input fix and safe recognition of purchases from any edition.
-- **Realistic:** individually estimated, US-market-inspired prices for **155 vehicles**, **75%** resale.
-- **Balanced:** lower prices tuned for game progression, **85%** resale.
-- A **DualSense/controller input fix** for PalmShift RT, adapted from a fix tested in one real player installation.
-- Automatically finds known VODKA / VODKA RDNA installation paths when possible, or accepts a **manual path**.
-- Supports switching editions **without changing the phone UI**. Only one edition may be active at a time.
-- Preserves the original purchase cost, accepts historical prices from any of the three editions, and caps resale to the **lower of amount paid and current listed price**, before applying the edition's resale rate. This prevents making money merely by changing editions.
-- Creates a timestamped backup of the existing Luau script before replacing it. **Does not edit game executables, other mods, or Palmshift's .data files.**
-- **No network calls, telemetry, executable downloads, obfuscation or hidden installer actions.** Source is readable in this repository.
+| Edition | Purchase price | Resale |
+|---|---|---|
+| **Realistic** | GTA VI's reported stolen-car registration fee **plus a moderate premium** for a legitimate purchase and delivery | **80%** |
+| **Vanilla** | The **reported GTA VI registration fee**, with clearly marked exceptions where no fee exists or is reliably known | **80%** |
 
-## Requirements
+**Important:** Vanilla here means **base game's registration fee**, **not** the previous Palmshift author's original catalogue price. GTA VI does not generally sell these cars through Palmshift. Neither edition reproduces GTA VI's actual stolen-vehicle sale value: **80% resale is a deliberate rule of this addon, chosen by the project owner.**
 
-Windows PowerShell **5.1 or 7**, an installed copy of **Palmshift 0.1.1** with its original image sheets and dependencies, and a compatible GTA VI/LARP/VISE setup as specified by upstream. Other versions, forks and launchers have **not** been validated.
+### Comparison (in-game dollars)
 
-> **Back up your story save and Palmshift's `scripts/.data` folder before testing purchases.** Purchases affect in-game bank funds; use a test save for initial economy testing. Close the game and launcher before installing or changing editions.
+| Vehicle | Vanilla fee | Realistic premium |
+|---|---:|---:|
+| '92 Grouse | $1,400 | $2,500 |
+| Montagne XL | $3,400 | $5,500 |
+| Dominator | $9,900 | $16,000 |
+| Baller | $10,000 | $16,000 |
+| Banshee | $24,500 | $40,000 |
+| Cavalcade XL | $28,250 | $45,000 |
+| Gauntlet Hellfire | $28,400 | $45,000 |
+| Comet S2 | $31,250 | $50,000 |
+| Itali RSX | $40,650 | $70,000 |
+| Emerus | $59,900 | $105,000 |
+| Furia | $66,250 | $115,000 |
+| Zorrusso | $87,400 | $150,000 |
+| Thrax | $100,000 | $175,000 |
 
-## Install / switch editions
+Realistic premium pricing: a documented fee with a category-dependent **~55–75% markup**, rounded to convenient amounts, with the shown comparison vehicles individually tuned. The difference covers buying and convenient delivery rather than stealing and registering a car. Prices can be inspected and proposed for correction via [data/vehicle_prices.csv](data/vehicle_prices.csv).
 
-Download the repository using **Code → Download ZIP**, extract the **whole folder** and open PowerShell in the extracted folder. Choose **exactly one** command:
+## Price provenance and known exceptions
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\editions\1_Original.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\editions\2_Realistic.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\editions\3_Balanced.ps1
-```
+The GTA VI fees are **community-reported**, not an official Rockstar price file. The main open dataset is **[Leonida Bay, GTA VI vehicles reference table, checked 8 December 2026](https://leonidabay.com/en/open-data)**, provided under **CC BY 4.0**, attributed here as required (data download: [vehiculos.csv](https://leonidabay.com/datos/vehiculos.csv)). Additional model checks use GTABase, Dexerto, Viced.gg and game scan guides, linked per vehicle.
 
-The execution-policy override applies only to the launched PowerShell process. **Read the script before running it.** The installer shows any detected installation and lets you choose; otherwise, enter the installation root, `bin`, or `scripts` folder.
+Every one of the **155 rows** includes a **SourceStatus, SourceURL and Note** so anyone can audit or challenge individual fees. The classifications are: **146 community-recorded**, **6 additional reported**, **2 exceptions**, **1 provisional proxy**. **Do not present all 155 prices as independently verified vanilla fees.**
 
-You can also specify a path directly, e.g.:
+**Known exceptions:** The **'32 Golfer** and **'92 Patriot** are reported **not registerable** in the base game, despite nominal community values used here to keep the 155-car Palmshift catalogue usable. The **'95 Bison** (model `bison4`) has no reliably documented registration fee in the selected sources; its Vanilla column uses a **provisional comparison with the Bison 1800**. These **three values are not verified vanilla registration prices**. Help us correct them using a reproducible in-game scan and precise model ID.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\editions\2_Realistic.ps1 -InstallDir "D:\Your Folder\Larp\bin"
-```
+## Features and compatibility
 
-For a **read-only compatibility check** (does not modify files), append `-CheckOnly` to the chosen command. You can also use `Install-PalmShift.ps1 -Edition Original|Realistic|Balanced` directly.
+- Two separate, openly auditable PowerShell entry points. **No phone settings menu** and only one edition installed at a time.
+- DualSense/controller fix for Palmshift RT, previously tested on one player's setup.
+- Installation discovery from common VODKA and VODKA RDNA configuration locations, or **manual directory**.
+- **80% resale on both editions**, calculated from the **lower of recorded purchase price and current catalogue price**. Switching editions cannot inflate existing recorded purchases.
+- Garage ownership accepts historical purchase prices from the previously published **Original / Realistic / Balanced** package. Those three old purchase-price columns remain in [data/legacy_prices.csv](data/legacy_prices.csv) for **save compatibility only**; they are not installable editions.
+- Timestamped backup of the script before each change, reversible uninstaller, no edits to `scripts/.data` during installation, no network requests from the installer, no telemetry or obfuscation.
 
-**Do not switch editions during an active or pending payment.** Close the game before switching. Test the phone UI, buying, delivery and resale after installing. The current retail price will change, but a vehicle's recorded purchase price is retained in the garage data.
+**Requirements:** Windows PowerShell **5.1 or 7**, existing **official Palmshift 0.1.1** installation and files, and the compatible game/launcher environment required upstream. Other versions/forks are unsupported until tested.
 
-## Uninstall the Economy Editions (keep Palmshift)
+## Installation / switching
 
-There is now a **separate, open-source rollback script**: [`Uninstall-Economy.ps1`](Uninstall-Economy.ps1). It removes **our Economy Editions changes only** by restoring the **earliest verified pre-Economy backup** of `palmshift_rt.luau`. It **does not uninstall upstream Palmshift**, remove its image sheets, alter your game saves or delete your garage data.
+**Back up your story save and Palmshift's `scripts/.data` first.** Purchases affect in-game money. Close the game and launcher before changing editions.
 
-**Close the game and launcher** first; keep a copy of your story save and `scripts/.data`. If you purchased vehicles at modified prices, the original Palmshift may not recognize those purchases after the rollback.
-
-From the extracted repository folder, first run a **read-only compatibility check**:
+Download via **Code → Download ZIP** and extract the *entire* folder. Open PowerShell in the extracted repository root and run exactly one:
 
 ```powershell
 Clear-Host
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Uninstall-Economy.ps1 -CheckOnly
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\1_Realistic.ps1"
 ```
 
-If the script confirms a valid backup, restore it:
+or
 
 ```powershell
 Clear-Host
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Uninstall-Economy.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\2_Vanilla.ps1"
 ```
 
-The installer/uninstaller will look for known locations and also accepts `-InstallDir "D:\Your Folder\Larp\bin"`. The uninstaller prompts for confirmation, preserves **all earlier backups**, and backs up the active patched script and `scripts/.data/palmshift_rt.json` (when present) before restoring. If it finds no verified original backup, it **refuses to modify files**. A `-Yes` switch exists for unattended testing; do not use it unless you are certain of the target.
+The installer shows detected installations or requests a manual location. Specify one directly:
 
-Manual fallback: locate `palmshift_rt.luau.economy_YYYYMMDD_HHMMSS_mmm.bak` files next to your script and restore **the first one created before any Economy edition was installed** (not simply the latest backup), after separately backing up the current script and garage data.
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\editions\1_Realistic.ps1" -InstallDir "D:\Your Folder\Larp\bin" -CheckOnly
+```
 
-For **complete removal of the upstream Palmshift app**, follow its original installation and removal instructions; this tool intentionally does not delete Palmshift itself.
+The optional **`-CheckOnly` performs a read-only compatibility test**. Remove that option to install after checking the result. The `ExecutionPolicy Bypass` flag affects only this process; read the script first. The same installer is called internally from both entry points.
 
-## Comparison
+To switch edition, **close the game and launcher**, run the other entry point, then verify price display and garage ownership before making a purchase. **Never change editions during an active or pending payment.**
 
-| Example vehicle | Original | Realistic | Balanced |
-|---|---:|---:|---:|
-| Banshee | $24,000 | $95,000 | $55,000 |
-| Comet S2 | $44,000 | $135,000 | $80,000 |
-| Itali RSX | $58,000 | $550,000 | $220,000 |
-| Emerus | $72,000 | $1,200,000 | $480,000 |
-| Zorrusso | $68,500 | $1,800,000 | $650,000 |
-| Default resale | 100% | 75% | 85% |
+## Uninstall only OUR modifications
 
-**Prices are gameplay estimates, not verified market valuations or official pricing.** The full 155-model editable table is in [data/vehicle_prices.csv](data/vehicle_prices.csv).
+The [`Uninstall-Economy.ps1`](Uninstall-Economy.ps1) script restores the earliest verified pre-Economy `palmshift_rt.luau` backup and preserves the original Palmshift mod, other mods and game data. It first saves the active script and (if present) Palmshift's garage JSON.
 
-## Testing / limitations
+Read-only check:
 
-- **Live test:** one player installed the **Realistic** edition on Windows, confirmed the 155-car catalog, six representative updated prices and working DualSense navigation.
-- **Automated Windows test:** CI checks installing all three editions consecutively on an isolated Palmshift 0.1.1 fixture, switching editions, read-only rollback, full rollback with byte-identical restoration and repeat-safe uninstall.
-- **Still beta:** live purchases, banking, delivery, resale and garage migration between editions have **not** been validated in gameplay. Do not treat any money or save handling as production-tested.
-- Installation requires an already-installed compatible Palmshift 0.1.1 and refuses unexpected scripts/layouts when safety checks fail.
-- Please report the edition, launcher/VISE version, installed upstream Palmshift version and the exact message when submitting an issue. **Never share personal save files or account identifiers.**
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Uninstall-Economy.ps1" -CheckOnly
+```
 
-## Source, credits and license
+Restore after closing the game/launcher and independently backing up your save:
+
+```powershell
+Clear-Host
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Uninstall-Economy.ps1"
+```
+
+**Warning:** vehicles bought at new economy prices may not be recognized by the unmodified upstream Palmshift script. Keep the saved game and `scripts/.data` backup and review the displayed pre-mod backup before confirming. Full removal of *original Palmshift* is not included.
+
+## Beta status, contributions, credits
+
+The previous three-edition beta was tested by one player for **Realistic price display and DualSense navigation**. The **new two-edition pricing, purchases, deliveries, resale, saved-vehicle migration and rollback under live gameplay remain to be tested**. Automated Windows tests use an isolated official Palmshift 0.1.1 fixture; they are **not a substitute for in-game tests**. Open an Issue for mismatched fees and include a source/WAiNK screenshot and vehicle model (no personal save files).
 
 **Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingvertigo/vise-trailer)**
 
-Original Palmshift by **Marco Morra** ([upstream](https://github.com/Piixell/Palmshift)). Our unofficial contributions: DualSense input correction, three economies, price-history checks and an installer for alternative paths. The combined work is subject to **GPL-3.0-or-later**, with mandatory attribution requirements from [NOTICE](NOTICE); the original MIT contributions retain [LICENSE-MIT](LICENSE-MIT). Both upstream notices [NOTICE](NOTICE) and [NOTICE.md](NOTICE.md) have been preserved, unchanged, from the official v0.1.1 package. We do not redistribute the upstream images, textures, game files or executables.
+Original Palmshift: **Marco Morra** ([upstream](https://github.com/Piixell/Palmshift)). Modified code: community Economy Editions. License: **GPL-3.0-or-later**, with original [NOTICE](NOTICE), [NOTICE.md](NOTICE.md), [LICENSE](LICENSE) and [LICENSE-MIT](LICENSE-MIT) retained. No upstream images, textures, executable files or game assets redistributed.
 
-Not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, VISE or the Palmshift developers.
+GTA VI price dataset reference: **Leonida Bay (2026), GTA VI vehicles: reference table**, CC BY 4.0, data checked 8 December 2026, linked above.
+
+Not affiliated with Rockstar Games, Take-Two Interactive, the upstream author or VISE.
