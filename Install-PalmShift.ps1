@@ -1,13 +1,13 @@
 param(
-    [ValidateSet('Realistic','Vanilla')]
-    [string]$Edition = 'Realistic',
+    [ValidateSet('Vanilla','VanillaPlus','Realistic')]
+    [string]$Edition = 'VanillaPlus',
     [string]$InstallDir,
     [switch]$CheckOnly,
     [switch]$Yes
 )
 try { Clear-Host -ErrorAction Stop } catch { }
 $ErrorActionPreference = 'Stop'
-# Unofficial PalmShift RT 0.1.1 two-edition economy patch, GPL-3.0-or-later with NOTICE.
+# Unofficial PalmShift RT 0.1.1 three-edition economy patch, GPL-3.0-or-later with NOTICE.
 # Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingvertigo/vise-trailer)
 # Reads only local files, performs no network requests and creates a timestamped backup.
 
@@ -90,6 +90,7 @@ foreach ($v in $records) {
     $nums = @()
     foreach ($pair in @(
         @($v, 'VanillaUSD'),
+        @($v, 'VanillaPlusUSD'),
         @($v, 'RealisticUSD'),
         @($old, 'OriginalUSD'),
         @($old, 'RealisticUSD'),
@@ -103,7 +104,7 @@ foreach ($v in $records) {
     }
     # Keep prices from all prior Economy Editions as valid paid amounts so
     # switching from v1.0 does not invalidate saved garage ownership.
-    $rows += ('    ["{0}"] = {{{1}, {2}, {3}, {4}, {5}}},' -f $v.Model,$nums[0],$nums[1],$nums[2],$nums[3],$nums[4])
+    $rows += ('    ["{0}"] = {{{1}, {2}, {3}, {4}, {5}, {6}}},' -f $v.Model,$nums[0],$nums[1],$nums[2],$nums[3],$nums[4],$nums[5])
 }
 
 $s = [IO.File]::ReadAllText($file)
@@ -169,13 +170,13 @@ end
     Replace-One $originalInput $fixedInput
 }
 
-$numbers = @{Vanilla=1;Realistic=2}
-$rates = @{Vanilla=80;Realistic=80}
+$numbers = @{Vanilla=1;VanillaPlus=2;Realistic=3}
+$rates = @{Vanilla=80;VanillaPlus=80;Realistic=80}
 $block = @'
 -- PALMSHIFT ECONOMY BEGIN
--- Unofficial Economy Editions 1.1 Beta, 2 profiles and 80% resale, modified 2026-12-15.
+-- Unofficial Economy Editions 1.2 Beta, 3 profiles and 80% resale, modified 2026-12-15.
 local economyPrices = {
--- Each model: Vanilla, Realistic, historical Original, historical Realistic, historical Balanced.
+-- Each model: Vanilla, VanillaPlus, Realistic, historical Original, historical Realistic, historical Balanced.
 __VEHICLES__
 }
 local economyEdition = __EDITION__
