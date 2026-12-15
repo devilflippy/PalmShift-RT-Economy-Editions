@@ -1,5 +1,8 @@
 # PalmShift RT — 3 éditions économiques (non officiel)
 
+> **📦 Préversion publiée :** **[v1.2.0-beta.1](https://github.com/devilflippy/PalmShift-RT-Economy-Editions/releases/tag/v1.2.0-beta.1)** · **[Télécharger le ZIP prêt à installer](https://github.com/devilflippy/PalmShift-RT-Economy-Editions/releases/download/v1.2.0-beta.1/PalmShift-RT-Economy-Editions-v1.2.0-beta.1.zip)** · [Empreinte SHA-256](https://github.com/devilflippy/PalmShift-RT-Economy-Editions/releases/download/v1.2.0-beta.1/SHA256SUMS.txt). Décompresse le dossier entier et utilise **un seul** des trois installateurs. **Bêta : sauvegarde ta partie avant de tester les achats ou de changer d'édition.**
+
+
 **Version : v1.2.0-beta.1 (en test).** Ce projet modifie les prix du catalogue de **[Palmshift 0.1.1](https://github.com/Piixell/Palmshift/releases/tag/v0.1.1)**. Il faut déjà posséder Palmshift et ses ressources originales, ainsi qu'un environnement VISE/GTA VI compatible.
 
 [🇬🇧 English](README.md) · [Prix des 155 véhicules](data/vehicle_prices.csv) · [Installateur](Install-PalmShift.ps1) · [Projet original](https://github.com/Piixell/Palmshift)
