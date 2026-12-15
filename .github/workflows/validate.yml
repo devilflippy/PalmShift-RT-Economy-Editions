@@ -62,3 +62,33 @@ jobs:
             $after = (Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash
             if ($after -ne $initial) { throw "-CheckOnly modified $script" }
           }
+      - name: Test full edition switching and reversible uninstall on isolated fixture
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:RUNNER_TEMP 'palmshift-fixture\bin'
+          $target = Join-Path $bin 'scripts\palmshift_rt.luau'
+          $originalHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+          $editionNumbers = @{Original=1; Realistic=2; Balanced=3}
+          foreach ($edition in @('Original', 'Realistic', 'Balanced')) {
+            & .\Install-PalmShift.ps1 -Edition $edition -InstallDir $bin -Yes
+            $text = [IO.File]::ReadAllText($target)
+            if (-not $text.Contains('-- PALMSHIFT ECONOMY BEGIN')) {
+              throw "No economy block after installing $edition"
+            }
+            if (-not $text.Contains("local economyEdition = $($editionNumbers[$edition])")) {
+              throw "Incorrect economy selection after installing $edition"
+            }
+          }
+          $patchedHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+          & .\Uninstall-Economy.ps1 -InstallDir $bin -CheckOnly
+          $postCheckHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+          if ($postCheckHash -ne $patchedHash) { throw 'Uninstaller -CheckOnly changed the game file' }
+          & .\Uninstall-Economy.ps1 -InstallDir $bin -Yes
+          $restoredHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+          if ($restoredHash -ne $originalHash) { throw 'Uninstaller did not restore original bytes' }
+          $safety = @(Get-ChildItem (Split-Path -Parent $target) -File -Filter 'palmshift_rt.luau.economy_before_uninstall_*.bak')
+          if ($safety.Count -ne 1) { throw 'Uninstaller did not keep a backup of the last patched script' }
+          & .\Uninstall-Economy.ps1 -InstallDir $bin -CheckOnly
+          if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $originalHash) {
+            throw 'Repeated uninstall changed the original file'
+          }
