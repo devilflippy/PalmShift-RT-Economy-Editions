@@ -1,13 +1,13 @@
 param(
-    [ValidateSet('Original','Realistic','Balanced')]
-    [string]$Edition = 'Original',
+    [ValidateSet('Realistic','Vanilla')]
+    [string]$Edition = 'Realistic',
     [string]$InstallDir,
     [switch]$CheckOnly,
     [switch]$Yes
 )
 try { Clear-Host -ErrorAction Stop } catch { }
 $ErrorActionPreference = 'Stop'
-# Unofficial PalmShift RT 0.1.1 economy patch, GPL-3.0-or-later with NOTICE.
+# Unofficial PalmShift RT 0.1.1 two-edition economy patch, GPL-3.0-or-later with NOTICE.
 # Based on vise-trailer by bagelshootingvertigo (https://github.com/bagelshootingvertigo/vise-trailer)
 # Reads only local files, performs no network requests and creates a timestamped backup.
 
@@ -66,24 +66,44 @@ if ($InstallDir) {
 Write-Host "Edition: $Edition"
 Write-Host "Target / Cible: $file"
 $csv = Join-Path $PSScriptRoot 'data\vehicle_prices.csv'
+$legacyCsv = Join-Path $PSScriptRoot 'data\legacy_prices.csv'
 if (-not (Test-Path -LiteralPath $csv -PathType Leaf)) { throw "Missing vehicle price data: $csv" }
+if (-not (Test-Path -LiteralPath $legacyCsv -PathType Leaf)) { throw "Missing historical prices: $legacyCsv" }
 $records = @(Import-Csv -LiteralPath $csv -Delimiter ';' -Encoding UTF8)
-if ($records.Count -ne 155) { throw "Expected 155 price records, found $($records.Count)." }
+$legacy = @(Import-Csv -LiteralPath $legacyCsv -Delimiter ';' -Encoding UTF8)
+if ($records.Count -ne 155 -or $legacy.Count -ne 155) {
+    throw "Expected 155 price records in both files; got $($records.Count) and $($legacy.Count)."
+}
 $ids = @{}
+$legacyMap = @{}
+foreach ($old in $legacy) {
+    if ($legacyMap.ContainsKey($old.Model)) { throw "Duplicate historical model: $($old.Model)" }
+    $legacyMap[$old.Model] = $old
+}
 $rows = @()
 foreach ($v in $records) {
     if ($v.Model -cnotmatch '^[a-z0-9_]+$') { throw "Invalid vehicle model: $($v.Model)" }
     if ($ids.ContainsKey($v.Model)) { throw "Duplicate vehicle model: $($v.Model)" }
+    if (-not $legacyMap.ContainsKey($v.Model)) { throw "No historical entry for $($v.Model)" }
     $ids[$v.Model] = $true
+    $old = $legacyMap[$v.Model]
     $nums = @()
-    foreach ($field in @('OriginalUSD','RealisticUSD','BalancedUSD')) {
+    foreach ($pair in @(
+        @($v, 'VanillaUSD'),
+        @($v, 'RealisticUSD'),
+        @($old, 'OriginalUSD'),
+        @($old, 'RealisticUSD'),
+        @($old, 'BalancedUSD')
+    )) {
         $n = 0
-        if (-not [int]::TryParse($v.$field,[ref]$n) -or $n -lt 1 -or $n -gt 2147483647) {
-            throw "Invalid $field for $($v.Model): $($v.$field)"
+        if (-not [int]::TryParse($pair[0].($pair[1]), [ref]$n) -or $n -le 0 -or $n -gt 2147483647) {
+            throw "Invalid $($pair[1]) for $($v.Model)"
         }
         $nums += $n
     }
-    $rows += ('    ["{0}"] = {{{1}, {2}, {3}}},' -f $v.Model,$nums[0],$nums[1],$nums[2])
+    # Keep prices from all prior Economy Editions as valid paid amounts so
+    # switching from v1.0 does not invalidate saved garage ownership.
+    $rows += ('    ["{0}"] = {{{1}, {2}, {3}, {4}, {5}}},' -f $v.Model,$nums[0],$nums[1],$nums[2],$nums[3],$nums[4])
 }
 
 $s = [IO.File]::ReadAllText($file)
@@ -92,8 +112,8 @@ $catalogMatches = [regex]::Matches($s,'(?m)^\{"[^"]*",\s*"[^"]*",\s*"[^"]*",\s*(
 if ($catalogMatches.Count -ne 155) { throw 'Unsupported PalmShift catalog (expected exactly 155 cars).' }
 foreach ($car in $catalogMatches) {
     $id = $car.Groups[2].Value
-    $row = $records | Where-Object { $_.Model -ceq $id } | Select-Object -First 1
-    if (-not $row -or ([int]$row.OriginalUSD -ne [int]$car.Groups[1].Value)) {
+    if (-not $legacyMap.ContainsKey($id) -or
+        ([int]$legacyMap[$id].OriginalUSD -ne [int]$car.Groups[1].Value)) {
         throw "Unexpected model or original price: $id"
     }
 }
@@ -149,12 +169,13 @@ end
     Replace-One $originalInput $fixedInput
 }
 
-$numbers = @{Original=1;Realistic=2;Balanced=3}
-$rates = @{Original=100;Realistic=75;Balanced=85}
+$numbers = @{Vanilla=1;Realistic=2}
+$rates = @{Vanilla=80;Realistic=80}
 $block = @'
 -- PALMSHIFT ECONOMY BEGIN
--- Unofficial Economy Editions 1.0 Beta, modified 2026-12-15.
+-- Unofficial Economy Editions 1.1 Beta, 2 profiles and 80% resale, modified 2026-12-15.
 local economyPrices = {
+-- Each model: Vanilla, Realistic, historical Original, historical Realistic, historical Balanced.
 __VEHICLES__
 }
 local economyEdition = __EDITION__
