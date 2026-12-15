@@ -2,7 +2,8 @@ param(
     [ValidateSet('Original','Realistic','Balanced')]
     [string]$Edition = 'Original',
     [string]$InstallDir,
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    [switch]$Yes
 )
 try { Clear-Host -ErrorAction Stop } catch { }
 $ErrorActionPreference = 'Stop'
@@ -185,9 +186,11 @@ if ($CheckOnly) {
     Write-Host 'VALIDATED (read-only) / VALIDATION OK (aucune modification)' -ForegroundColor Green
     return
 }
-if ((Read-Host 'Close game and launcher; install now? / Fermer le jeu et le launcher ; installer ? (Y/O)') -notin @('Y','y','O','o')) {
-    Write-Host 'Cancelled / Annule.'
-    return
+if (-not $Yes) {
+    if ((Read-Host 'Close game and launcher; install now? / Fermer le jeu et le launcher ; installer ? (Y/O)') -notin @('Y','y','O','o')) {
+        Write-Host 'Cancelled / Annule.'
+        return
+    }
 }
 $backup = "$file.economy_$(Get-Date -Format 'yyyyMMdd_HHmmss_fff').bak"
 $temporary = "$file.economy-stage_$([guid]::NewGuid().ToString('N')).tmp"
