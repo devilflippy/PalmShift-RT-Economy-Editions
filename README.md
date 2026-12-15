@@ -1,5 +1,8 @@
 # PalmShift RT — Three Economy Editions (unofficial)
 
+> **📦 Published pre-release:** **[v1.2.0-beta.1](https://github.com/devilflippy/PalmShift-RT-Economy-Editions/releases/tag/v1.2.0-beta.1)** · **[Download the ready-to-install ZIP](https://github.com/devilflippy/PalmShift-RT-Economy-Editions/releases/download/v1.2.0-beta.1/PalmShift-RT-Economy-Editions-v1.2.0-beta.1.zip)** · [SHA-256 checksum](https://github.com/devilflippy/PalmShift-RT-Economy-Editions/releases/download/v1.2.0-beta.1/SHA256SUMS.txt). Unzip the complete folder and select **one** of the three edition launchers. **Beta: back up your saves before buying or switching.**
+
+
 **Status: v1.2.0-beta.1 — community testing.** An open-source patch for **[Palmshift 0.1.1](https://github.com/Piixell/Palmshift/releases/tag/v0.1.1)**. You need the official Palmshift app, its original resources, and a compatible VISE/GTA VI setup.
 
 [🇫🇷 Lire en français](README_FR.md) · [155-vehicle price table](data/vehicle_prices.csv) · [Source installer](Install-PalmShift.ps1) · [Original Palmshift](https://github.com/Piixell/Palmshift)
