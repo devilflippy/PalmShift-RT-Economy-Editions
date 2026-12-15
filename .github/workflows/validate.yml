@@ -110,3 +110,31 @@ jobs:
           if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $original) {
             throw 'Second uninstall changed the unmodified upstream file'
           }
+      - name: Upgrade from previous three-edition Realistic beta
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:RUNNER_TEMP 'palmshift-fixture\bin'
+          $target = Join-Path $bin 'scripts\palmshift_rt.luau'
+          $original = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+          git fetch --unshallow
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot fetch old published installer history' }
+          $version = '6893c812b092ca11dccac7c36617a687f551be39'
+          $oldScript = @(git show "$($version):Install-PalmShift.ps1")
+          if ($LASTEXITCODE -ne 0 -or $oldScript.Count -lt 100) { throw 'Old installer not found' }
+          $oldDir = Join-Path $env:RUNNER_TEMP 'old-economy'
+          New-Item -ItemType Directory -Force -Path (Join-Path $oldDir 'data') | Out-Null
+          [IO.File]::WriteAllText((Join-Path $oldDir 'Install-PalmShift.ps1'), ($oldScript -join [char]10), [Text.UTF8Encoding]::new($false))
+          Copy-Item .\data\legacy_prices.csv (Join-Path $oldDir 'data\vehicle_prices.csv')
+          & (Join-Path $oldDir 'Install-PalmShift.ps1') -Edition Realistic -InstallDir $bin -Yes
+          $old = [IO.File]::ReadAllText($target)
+          if (-not $old.Contains('local resalePercent = 75')) { throw 'Old Realistic fixture not installed' }
+          & .\Install-PalmShift.ps1 -Edition Vanilla -InstallDir $bin -CheckOnly
+          & .\Install-PalmShift.ps1 -Edition Vanilla -InstallDir $bin -Yes
+          $new = [IO.File]::ReadAllText($target)
+          if (-not $new.Contains('local resalePercent = 80') -or -not $new.Contains('local economyEdition = 1')) {
+            throw 'Legacy-to-Vanilla migration failed'
+          }
+          & .\Uninstall-Economy.ps1 -InstallDir $bin -Yes
+          if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $original) {
+            throw 'Post-migration uninstall did not restore original bytes'
+          }
