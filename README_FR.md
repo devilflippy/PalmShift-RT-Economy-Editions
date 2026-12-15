@@ -86,7 +86,9 @@ Les prix sont des **estimations pour le gameplay**, et non des cotations automob
 
 ## Tests et limitations
 
-Le correctif DualSense a été validé par un joueur. Les nouveaux prix, l'installateur universel et les transactions restent **en bêta : ils n'ont pas encore été testés en jeu sous Windows**. Certaines installations personnalisées pourront être refusées par les contrôles de compatibilité. Pour signaler un problème, ouvre une *Issue* en précisant l'édition et les versions utilisées, sans publier de sauvegarde personnelle ni d'identifiants.
+**Test réel :** un joueur a installé l'édition **Realistic** sous Windows, confirmé l'affichage des 155 véhicules, les prix de six véhicules et la navigation DualSense. **Test automatique Windows :** les trois installations successives, les changements d'édition et la restauration du script original à l'octet près réussissent sur une copie isolée de Palmshift 0.1.1.
+
+**Reste en bêta :** les achats, les fonds bancaires, les livraisons, la revente et les migrations du garage n'ont pas encore été validés en jeu. Certaines installations personnalisées pourront être refusées par les contrôles de compatibilité. Pour signaler un problème, ouvre une *Issue* en précisant l'édition et les versions utilisées, sans publier de sauvegarde personnelle ni d'identifiants.
 
 ## Crédits et licences
 
