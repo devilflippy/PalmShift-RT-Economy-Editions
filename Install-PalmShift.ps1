@@ -143,6 +143,8 @@ local function press(k,pad)
     return hit
 end
 '@
+    $originalInput = $originalInput.Replace(([string][char]13 + [string][char]10),[string][char]10)
+    $fixedInput = $fixedInput.Replace(([string][char]13 + [string][char]10),[string][char]10)
     Replace-One $originalInput $fixedInput
 }
 
@@ -171,6 +173,7 @@ end
 $block = $block.Replace('__VEHICLES__',($rows -join [char]10))
 $block = $block.Replace('__EDITION__',"$($numbers[$Edition])")
 $block = $block.Replace('__RATE__',"$($rates[$Edition])")
+$block = $block.Replace(([string][char]13 + [string][char]10),[string][char]10)
 Replace-One '-- ECONOMY INSERT' $block
 
 if (-not ($s.Contains('not historicalPrice(cars[slots[j]][5],prices[j])') -and
